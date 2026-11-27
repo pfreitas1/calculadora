@@ -14,3 +14,8 @@ body.site, body.site.page { width: auto; min-height: 100vh; margin: 0; border: 0
 /* Recursos que só existem na extensão do Chrome */
 body.site .tab[data-tab="prod"], body.site #tab-prod, body.site #openPanel, body.site .upd,
 body.site label.check:has(#showPanel), body.site label.check:has(#showSearch) { display: none !important; }
+
+/* Selo de cada marketplace no cabeçalho da calculadora */
+body.site .logo { width: auto; min-width: 32px; padding: 0 7px; font-weight: 800; letter-spacing: .3px; font-size: 12px; }
+body.site.ml .logo { background: #ffe600; color: #000; }
+body.site.sh .logo { background: #ee4d2d; color: #fff; }
