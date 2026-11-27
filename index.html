@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadoras de taxas Mercado Livre e Shopee — Protecpro</title>
+<meta name="description" content="Calculadoras gratuitas para vendedores: veja quanto você recebe por venda no Mercado Livre e na Shopee, com tarifas, frete, imposto, lucro e preço mínimo.">
+<meta property="og:title" content="Calculadoras de taxas Mercado Livre e Shopee — Protecpro">
+<meta property="og:description" content="Quanto sobra de cada venda no Mercado Livre e na Shopee. Grátis.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="/img/ml.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ferramenta de trabalho, direta. IDEA: etiqueta de preço de balcão de material de construção.
+   PICTURE: um recibo de venda decomposto (preço → tarifa → frete → imposto → você recebe). */
+:root{color-scheme:light dark;--bg:light-dark(#f1f1ee,#121214);--card:light-dark(#fff,#1c1c20);--ink:light-dark(#1b1f22,#ececf0);--mute:light-dark(#5d6468,#a0a0aa);--line:light-dark(#dcdad3,#33333a);--dark:#1f2937;--ml:#ffe600;--mlink:#2d3277;--sh:#ee4d2d;--good:light-dark(#1a7f4b,#4cc98a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.bar{display:flex;align-items:center;gap:16px;padding:12px max(4vw,16px);background:var(--dark);color:#fff}
+.bar b{font-size:17px;font-weight:800}.bar span{opacity:.75}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1160px;margin:0 auto;padding:clamp(28px,6vw,72px) max(4vw,16px) 32px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;font-weight:800;text-wrap:balance}
+.lead{font-size:18px;color:var(--mute);max-width:52ch;margin:0 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta a{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border-radius:12px;font-weight:800;text-decoration:none;font-size:17px}
+.cta .ml{background:var(--ml);color:var(--mlink)}
+.cta .sh{background:var(--sh);color:#fff}
+.cta a:focus-visible{outline:3px solid #3483fa;outline-offset:2px}
+.receipt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 18px 40px rgba(0,0,0,.08);font-variant-numeric:tabular-nums;position:relative}
+.receipt::before{content:"";position:absolute;left:24px;right:24px;top:-1px;height:6px;background:repeating-linear-gradient(90deg,var(--ml) 0 18px,transparent 18px 24px);border-radius:0 0 4px 4px}
+.receipt h2{font-size:14px;color:var(--mute);font-weight:600;margin:6px 0 2px}
+.receipt .item{font-weight:600;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);white-space:nowrap}
+.row span:first-child{white-space:normal}
+.row.minus span:last-child{color:var(--mute)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
+.total b{font-size:clamp(30px,4vw,40px);color:var(--good)}
+.receipt small{display:block;color:var(--mute);margin-top:10px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1160px;margin:0 auto;padding:8px max(4vw,16px) 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 8px;font-size:22px}
+.card ul{margin:0 0 16px;padding-left:20px;color:var(--mute)}
+.card a{font-weight:800;color:inherit}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:0}
+footer{max-width:1160px;margin:0 auto;padding:16px max(4vw,16px) 40px;color:var(--mute);font-size:13px}
+@media(max-width:780px){.hero,.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="bar"><b>Protecpro</b><span>Calculadoras</span></div>
+<section class="hero">
+  <div>
+    <h1>Quanto sobra de cada venda no Mercado Livre e na Shopee</h1>
+    <p class="lead">Digite o preço e veja na hora a tarifa do marketplace, o frete, o imposto, o seu lucro e o preço mínimo para a margem que você quer. Grátis e sem cadastro.</p>
+    <div class="cta"><a class="ml" href="/mercado-livre/">Calculadora Mercado Livre</a><a class="sh" href="/shopee/">Calculadora Shopee</a></div>
+  </div>
+  <div class="receipt" aria-label="Exemplo de cálculo">
+    <h2>Exemplo · Mercado Livre, Clássico</h2>
+    <div class="item">Argamassa AC3 20 kg · R$ 64,84</div>
+    <div class="row"><span>Preço de venda</span><span>R$ 64,84</span></div>
+    <div class="row minus"><span>Tarifa de venda (11,5%)</span><span>− R$ 7,46</span></div>
+    <div class="row minus"><span>Frete, 17 a 20 kg</span><span>− R$ 12,05</span></div>
+    <div class="row minus"><span>Imposto (7%)</span><span>− R$ 4,54</span></div>
+    <div class="total"><span>Você recebe</span><b>R$ 40,79</b></div>
+    <small>Exemplo com as regras de novembro de 2026 e reputação verde.</small>
+  </div>
+</section>
+<section class="cards">
+  <div class="card">
+    <h3><span class="dot" style="background:var(--ml)"></span>Mercado Livre</h3>
+    <ul>
+      <li>Tarifa por categoria, Clássico ou Premium, com o desconto de R$ 150 a R$ 700</li>
+      <li>Frete pela tabela oficial de peso × preço e pela sua reputação</li>
+      <li>Aviso quando passar de R$ 79 deixa você recebendo menos</li>
+      <li>Lucro, margem e preço mínimo para a margem desejada</li>
+    </ul>
+    <a href="/mercado-livre/">Abrir a calculadora ›</a>
+  </div>
+  <div class="card">
+    <h3><span class="dot" style="background:var(--sh)"></span>Shopee</h3>
+    <ul>
+      <li>Comissão e taxa fixa por faixa de preço, CNPJ ou CPF</li>
+      <li>Adicional para CPF com mais de 450 pedidos em 90 dias</li>
+      <li>Subsídio Pix e imposto em % ou em reais</li>
+      <li>Lucro, margem e preço mínimo para a margem desejada</li>
+    </ul>
+    <a href="/shopee/">Abrir a calculadora ›</a>
+  </div>
+</section>
+<footer>Protecpro · Os cálculos usam as regras públicas de cada marketplace e podem mudar; confira sempre no seu painel de vendedor. Não somos afiliados ao Mercado Livre nem à Shopee.</footer>
+</body>
+</html>

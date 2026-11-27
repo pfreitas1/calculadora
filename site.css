@@ -1,0 +1,16 @@
+/* Ajustes das calculadoras para rodar como site (as mesmas telas das extensões). */
+body.site, body.site.page { width: auto; min-height: 100vh; margin: 0; border: 0; border-radius: 0; overflow: visible; background: #f1f1ee; }
+@media (prefers-color-scheme: dark) { body.site, body.site.page { background: #121214; } }
+.sitebar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 12px max(4vw, 16px); background: #1f2937; color: #fff; }
+.sitebar a { color: #fff; text-decoration: none; }
+.sitebar .home { font-weight: 800; font-size: 17px; letter-spacing: .2px; }
+.sitebar .home span { font-weight: 400; opacity: .75; }
+.sitebar nav { margin-left: auto; display: flex; gap: 4px; }
+.sitebar nav a { padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 14px; opacity: .85; }
+.sitebar nav a.on, .sitebar nav a:hover { background: rgba(255,255,255,.14); opacity: 1; }
+.app { max-width: 560px; margin: 20px auto 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.06); }
+@media (max-width: 600px) { .app { margin: 0; border-radius: 0; border-left: 0; border-right: 0; } }
+.sitefoot { max-width: 560px; margin: 0 auto 32px; padding: 10px 16px; font: 12px/1.5 system-ui, sans-serif; color: #6b6b73; text-align: center; }
+/* Recursos que só existem na extensão do Chrome */
+body.site .tab[data-tab="prod"], body.site #tab-prod, body.site #openPanel, body.site .upd,
+body.site label.check:has(#showPanel), body.site label.check:has(#showSearch) { display: none !important; }
