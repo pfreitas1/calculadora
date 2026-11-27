@@ -3,21 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Calculadora de taxas Shopee — Protecpro</title>
 <meta name="description" content="Calcule comissão, taxa fixa, imposto, lucro e preço mínimo para vender na Shopee (CNPJ e CPF). Grátis, regras de outubro de 2026.">
 <meta property="og:title" content="Calculadora de taxas Shopee — Protecpro">
 <meta property="og:description" content="Calcule comissão, taxa fixa, imposto, lucro e preço mínimo para vender na Shopee (CNPJ e CPF). Grátis, regras de outubro de 2026.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="/img/sh.png">
+<meta property="og:image" content="https://calculadora.protecpro.com.br/img/og.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="popup.css">
 <link rel="stylesheet" href="/site.css">
 </head>
-<body class="site sh">
-<div class="sitebar"><a class="home" href="/">Protecpro <span>Calculadoras</span></a>
-<nav><a href="/mercado-livre/" class="">Mercado Livre</a><a href="/shopee/" class="on">Shopee</a></nav></div>
+<body class="site theme-b calc sh">
+<header class="site-header"><div class="wrap">
+  <a class="brand-link" href="/" aria-label="Protecpro, página inicial"><img src="/img/lockup-dark.png" alt="Protecpro" width="131" height="30"></a>
+  <nav class="site-nav" aria-label="Principal">
+    <a href="/">Início</a>
+    <a href="/mercado-livre/">Mercado Livre</a>
+    <a href="/shopee/" class="on">Shopee</a>
+    <a class="how" href="/#como-funciona">Como funciona</a>
+    <a class="cta" href="/mercado-livre/">Calcular agora</a>
+  </nav>
+</div></header>
+<section class="page-hero blueprint"><div class="wrap">
+  <div class="crumbs"><a href="/">Início</a> › Calculadoras › Shopee</div>
+  <h1><span class="seal sh">SHOPEE</span> Calculadora de taxas Shopee</h1>
+  <p>Veja quanto você recebe em cada venda na Shopee: comissão e taxa fixa da faixa de preço, adicional de CPF, efeito do Pix, imposto, lucro e preço mínimo.</p>
+  <div class="chips"><span class="chip">Regras de out/2026</span><span class="chip">CNPJ e CPF</span><span class="chip">Pix e imposto</span></div>
+</div></section>
+<main class="wrap calc-layout">
 <div class="app">
+
 <header class="top">
-  <div class="brand"><span class="logo">SHOPEE</span><div><strong>Calculadora de Taxas</strong><small>Vendedor Shopee Brasil · regras de out/2026</small></div></div>
+  <div class="brand"><span class="logo">R$</span><div><strong>Calculadora de Taxas</strong><small>Vendedor Shopee Brasil · regras de out/2026</small></div></div>
 </header>
 
 <nav class="tabs" role="tablist">
@@ -134,10 +153,34 @@
   <p class="src">Fonte: Centro de Educação do Vendedor Shopee — "Confira a Política de Comissão para vendedores CNPJ e CPF" (atualizado em 01/10/2026).</p>
 </section>
 
+
+</div>
+<aside class="guide">
+  <div class="card"><h2>Como usar</h2><ol>
+    <li><div><b>Preço e quantidade</b><span>Digite o preço de venda do produto. O frete não entra na comissão da Shopee.</span></div></li>
+    <li><div><b>Tipo de vendedor</b><span>Escolha CNPJ ou CPF. CPF com mais de 450 pedidos em 90 dias paga um adicional por item.</span></div></li>
+    <li><div><b>Imposto, Pix e custos</b><span>Informe o imposto e marque se o comprador pagou com Pix. Em "Custos e lucro" veja lucro, margem e preço mínimo.</span></div></li>
+  </ol></div>
+  <div class="card"><h2>Comissão por faixa de preço</h2>
+    <div class="scroll"><table class="mini"><thead><tr><th>Preço</th><th>Comissão</th><th>Taxa fixa</th></tr></thead><tbody>
+      <tr><td>Até R$ 79,99</td><td>20%</td><td>R$ 4,50</td></tr>
+      <tr><td>R$ 80 a R$ 99,99</td><td>14%</td><td>R$ 16,00</td></tr>
+      <tr><td>R$ 100 a R$ 199,99</td><td>14%</td><td>R$ 20,00</td></tr>
+      <tr><td>A partir de R$ 200</td><td>14%</td><td>R$ 26,00</td></tr>
+    </tbody></table></div>
+    <p class="small">A comissão já inclui a taxa de transação. Regras de outubro de 2026.</p></div>
+  <div class="card tip"><h2>Atenção aos R$ 80</h2><p>A partir de R$ 80 a comissão cai de 20% para 14%, mas a taxa fixa sobe de R$ 4,50 para R$ 16. Compare os dois lados da faixa antes de definir o preço.</p></div>
+</aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div><img src="/img/lockup-white.png" alt="Protecpro" width="122" height="28">
+    <p>Proteção Profissional. Calculadoras gratuitas para quem vende materiais de construção e EPIs nos marketplaces.</p></div>
+  <div><h4>Calculadoras</h4><a href="/mercado-livre/">Mercado Livre</a><a href="/shopee/">Shopee</a></div>
+  <div><h4>Saiba mais</h4><a href="/#como-funciona">Como funciona</a><a href="/#o-que-considera">O que cada uma considera</a><a href="/#duvidas">Dúvidas</a></div>
+  <div class="legal">© 2026 Protecpro. Valores estimados com as regras públicas de cada marketplace; confira sempre no seu painel de vendedor. Não somos afiliados ao Mercado Livre nem à Shopee.</div>
+</div></footer>
 <script>try{localStorage.removeItem("sc_lastTab")}catch(e){}</script>
 <script src="fees.js"></script>
 <script src="popup.js"></script>
-</div>
-<footer class="sitefoot">Calculadora gratuita da <b>Protecpro</b>. Valores estimados com as regras públicas de cada marketplace; confira sempre no seu painel de vendedor. Não somos afiliados ao Mercado Livre nem à Shopee.</footer>
 </body>
 </html>
