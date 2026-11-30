@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Calculadora de taxas Mercado Livre — Protecpro</title>
+<meta name="description" content="Calcule tarifa de venda, frete, imposto, lucro e preço mínimo para vender no Mercado Livre. Grátis, regras de novembro de 2026.">
+<meta property="og:title" content="Calculadora de taxas Mercado Livre — Protecpro">
+<meta property="og:description" content="Calcule tarifa de venda, frete, imposto, lucro e preço mínimo para vender no Mercado Livre. Grátis, regras de novembro de 2026.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://calculadora.protecpro.com.br/img/og.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="popup.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body class="site theme-b calc ml">
+<header class="site-header"><div class="wrap">
+  <a class="brand-link" href="/" aria-label="Protecpro, página inicial"><img src="/img/lockup-dark.png" alt="Protecpro" width="131" height="30"></a>
+  <nav class="site-nav" aria-label="Principal">
+    <a href="/">Início</a>
+    <a href="/mercado-livre/" class="on">Mercado Livre</a>
+    <a href="/shopee/">Shopee</a>
+    <a class="how" href="/#como-funciona">Como funciona</a>
+    <a class="cta" href="/mercado-livre/">Calcular agora</a>
+  </nav>
+</div></header>
+<section class="page-hero blueprint"><div class="wrap">
+  <div class="crumbs"><a href="/">Início</a> › Calculadoras › Mercado Livre</div>
+  <h1><span class="seal ml">ML</span> Calculadora de taxas Mercado Livre</h1>
+  <p>Veja quanto você recebe em cada venda no Mercado Livre: tarifa da categoria, frete pela tabela oficial, imposto, lucro e o preço mínimo para a sua margem.</p>
+  <div class="chips"><span class="chip">Regras de nov/2026</span><span class="chip">Clássico e Premium</span><span class="chip">Frete por peso e reputação</span></div>
+</div></section>
+<main class="wrap calc-layout">
+<div class="app">
+
+<header class="top">
+  <div class="brand"><span class="logo">R$</span><div><strong>Calculadora de Taxas</strong><small>Vendedor Mercado Livre · materiais de construção · regras de nov/2026</small></div>
+    <a href="#" id="openPanel" class="panel-link">Abrir painel ›</a></div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="calc" role="tab">Calculadora</button>
+  <button class="tab" data-tab="prod" role="tab">Analisar produto</button>
+  <button class="tab" data-tab="rules" role="tab">Regras</button>
+</nav>
+
+<!-- ============ CALCULADORA ============ -->
+<section id="tab-calc" class="panel active">
+  <div class="grid2">
+    <label class="field">Preço de venda (R$)
+      <input id="price" type="text" inputmode="decimal" placeholder="Ex.: 64,90" autocomplete="off">
+    </label>
+    <label class="field">Quantidade
+      <input id="qty" type="number" min="1" step="1" value="1">
+    </label>
+  </div>
+
+  <label class="field">Categoria
+    <select id="catKey"></select>
+  </label>
+  <div class="grid2" id="customBox" hidden>
+    <label class="field">Tarifa Clássico (%)
+      <input id="customC" type="text" inputmode="decimal" placeholder="Ex.: 12">
+    </label>
+    <label class="field">Tarifa Premium (%)
+      <input id="customP" type="text" inputmode="decimal" placeholder="Ex.: 17">
+    </label>
+    <label class="check full"><input type="checkbox" id="customDisc" checked> Tem desconto de R$150 a R$700</label>
+  </div>
+
+  <div class="field">Tipo de anúncio
+    <div class="seg wide" id="typeSeg">
+      <button data-v="C" class="on">Clássico</button>
+      <button data-v="P">Premium</button>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <label class="field">Forma de envio
+      <select id="shipMode">
+        <option value="me">Coleta, Agência ou Full</option>
+        <option value="own">Flex / envio próprio</option>
+      </select>
+    </label>
+    <label class="field" id="repBox">Sua reputação
+      <select id="rep">
+        <option value="g">Verde / MercadoLíder / sem</option>
+        <option value="y">Amarela</option>
+        <option value="r">Laranja ou vermelha</option>
+      </select>
+    </label>
+    <label class="field" id="ownBox" hidden>Custo do envio (R$/un)
+      <input id="ownShip" type="text" inputmode="decimal" placeholder="0,00">
+    </label>
+  </div>
+  <div id="meBox">
+    <div class="grid2">
+      <label class="field">Peso com embalagem (kg)
+        <input id="weight" type="text" inputmode="decimal" placeholder="Ex.: 20">
+      </label>
+      <div class="field">Medidas (cm) <span class="hint">opcional</span>
+        <div class="dims"><input id="dimC" type="text" inputmode="decimal" placeholder="C"><input id="dimL" type="text" inputmode="decimal" placeholder="L"><input id="dimA" type="text" inputmode="decimal" placeholder="A"></div>
+      </div>
+    </div>
+    <small class="hint" id="weightHint"></small>
+    <label class="check" id="fastBox"><input type="checkbox" id="fast"> Oferecer frete grátis rápido (abaixo de R$79)</label>
+  </div>
+
+  <div class="field">Imposto
+    <div class="inline">
+      <input id="taxValue" type="text" inputmode="decimal" placeholder="Ex.: 6" autocomplete="off">
+      <div class="seg" id="taxMode">
+        <button data-v="pct" class="on">%</button>
+        <button data-v="brl">R$/un</button>
+      </div>
+    </div>
+    <small class="hint" id="taxHint">Percentual sobre o valor da nota fiscal (ex.: Simples Nacional).</small>
+  </div>
+
+  <details id="extras">
+    <summary>Custos e lucro (opcional)</summary>
+    <div class="grid2">
+      <label class="field">Custo do produto (R$/un)
+        <input id="cost" type="text" inputmode="decimal" placeholder="0,00">
+      </label>
+      <label class="field">Embalagem/outros (R$/un)
+        <input id="otherCost" type="text" inputmode="decimal" placeholder="0,00">
+      </label>
+      <label class="field">Mercado Ads (% da venda)
+        <input id="adsPct" type="text" inputmode="decimal" placeholder="0">
+      </label>
+      <label class="field">Margem desejada (%)
+        <input id="targetMargin" type="text" inputmode="decimal" placeholder="Ex.: 20">
+      </label>
+    </div>
+  </details>
+
+  <div id="result" class="result empty">Digite o preço de venda para ver o cálculo.</div>
+</section>
+
+<!-- ============ PRODUTO ============ -->
+<section id="tab-prod" class="panel">
+  <p class="lead">Cole o link de um produto do Mercado Livre para ver quanto o vendedor recebe por unidade vendida.</p>
+  <div class="inline">
+    <input id="url" type="url" placeholder="https://www.mercadolivre.com.br/.../p/MLB...">
+    <button id="analyze" class="primary">Analisar</button>
+  </div>
+  <button id="analyzeTab" class="link">Ou analisar a aba aberta agora</button>
+  <div id="prodStatus" class="status"></div>
+  <div id="prodResult"></div>
+</section>
+
+<!-- ============ REGRAS ============ -->
+<section id="tab-rules" class="panel">
+  <p class="lead">Tarifas de venda usadas nos cálculos. Se o Mercado Livre mudar, ajuste aqui.</p>
+  <div class="box addcat">
+    <strong>Cadastrar nova categoria</strong>
+    <label class="field">Nome da categoria
+      <input id="nc_name" type="text" maxlength="60" placeholder="Ex.: Fechaduras" autocomplete="off">
+    </label>
+    <div class="grid2">
+      <label class="field">Clássico %
+        <input id="nc_c" type="text" inputmode="decimal" placeholder="Ex.: 11,5">
+      </label>
+      <label class="field">Premium %
+        <input id="nc_p" type="text" inputmode="decimal" placeholder="Ex.: 16,5">
+      </label>
+    </div>
+    <label class="check"><input type="checkbox" id="nc_disc" checked> Tem desconto de R$150 a R$700</label>
+    <button id="nc_add" class="primary" type="button">Adicionar categoria</button>
+    <div id="nc_status" class="status"></div>
+    <small class="hint">Veja o percentual em Mercado Livre › Central de vendedores › Tarifas de venda. Use o mesmo nome da categoria do Mercado Livre (ex.: "Fechaduras") para o painel da extensão reconhecer o anúncio.</small>
+  </div>
+  <table class="rules">
+    <thead><tr><th>Categoria</th><th>Clássico %</th><th>Premium %</th></tr></thead>
+    <tbody id="rulesBody"></tbody>
+  </table>
+  <div class="grid2">
+    <label class="field">Categoria não listada: Clássico %
+      <input id="r_defC" type="text" inputmode="decimal">
+    </label>
+    <label class="field">Categoria não listada: Premium %
+      <input id="r_defP" type="text" inputmode="decimal">
+    </label>
+    <label class="field">Desconto R$150–700 Clássico (pp)
+      <input id="r_discC" type="text" inputmode="decimal">
+    </label>
+    <label class="field">Desconto R$150–700 Premium (pp)
+      <input id="r_discP" type="text" inputmode="decimal">
+    </label>
+  </div>
+  <ul class="notes">
+    <li>Não há custo fixo por unidade em Coleta, Agência ou Full: o custo de envio é cobrado em toda venda, pela tabela de peso × preço, mesmo quando o comprador paga o frete.</li>
+    <li>De R$19 a R$78,99 o frete grátis padrão é do Mercado Livre; a partir de R$79 você oferece frete grátis rápido. Abaixo de R$19 o envio é no máximo metade do preço.</li>
+    <li>A tabela verde já tem até 50% de desconto. Amarela e laranja/vermelha usam os fatores das tabelas oficiais (abaixo de R$79: ÷0,875 e ÷0,7; a partir de R$79: ×1,2 e ×2).</li>
+    <li>Peso usado: o maior entre o real e o cubado (C×L×A ÷ 6000, estimativa).</li>
+    <li>Linhas "Outros" valem para subcategorias que não estão na lista e são estimativas: confira o percentual exato na página de tarifas.</li>
+    <li>Vendendo várias unidades no mesmo pacote, o envio é cobrado pelo pacote; a calculadora multiplica por unidade (cenário mais caro).</li>
+  </ul>
+  <div class="box upd">
+    <label class="check"><input type="checkbox" id="autoUpdate"> Atualizar as taxas automaticamente a cada 30 dias</label>
+    <div id="updInfo" class="hint"></div>
+    <button id="checkNow" class="link">Verificar atualização agora</button>
+  </div>
+  <label class="check"><input type="checkbox" id="showPanel"> Mostrar painel nas páginas de produto do Mercado Livre</label>
+  <label class="check"><input type="checkbox" id="showSearch"> Mostrar etiquetas e resumo nas páginas de busca</label>
+  <div class="row-btns">
+    <button id="saveRules" class="primary">Salvar regras</button>
+    <button id="resetRules">Restaurar padrão</button>
+  </div>
+  <div id="rulesStatus" class="status"></div>
+  <p class="src">Fontes: Mercado Livre — "Tarifas de venda", "Categorias com desconto na tarifa de venda" e "Custos dos Envios no Mercado Livre" (consultados em 26/11/2026).</p>
+</section>
+
+
+</div>
+<aside class="guide">
+  <div class="card"><h2>Como usar</h2><ol>
+    <li><div><b>Preço e categoria</b><span>Digite o preço de venda e escolha a categoria do produto. Se a sua não estiver na lista, use "Outra categoria" e informe o percentual.</span></div></li>
+    <li><div><b>Anúncio e envio</b><span>Escolha Clássico ou Premium, a forma de envio e a sua reputação. Informe o peso com embalagem; as medidas são opcionais.</span></div></li>
+    <li><div><b>Imposto e custos</b><span>Coloque o imposto da nota. Em "Custos e lucro" informe o custo do produto e a margem desejada para ver o preço mínimo.</span></div></li>
+  </ol></div>
+  <div class="card"><h2>Frete por peso (reputação verde)</h2>
+    <div class="scroll"><table class="mini"><thead><tr><th>Peso</th><th>R$ 49–78,99</th><th>R$ 79–99,99</th><th>R$ 200+</th></tr></thead><tbody>
+      <tr><td>Até 1 kg</td><td>R$ 8,45</td><td>R$ 14,45</td><td>R$ 24,45</td></tr>
+      <tr><td>4 a 5 kg</td><td>R$ 10,25</td><td>R$ 19,75</td><td>R$ 32,45</td></tr>
+      <tr><td>17 a 20 kg</td><td>R$ 12,05</td><td>R$ 55,15</td><td>R$ 91,95</td></tr>
+    </tbody></table></div>
+    <p class="small">Tabela oficial completa na aba "Regras". Valores de novembro de 2026.</p></div>
+  <div class="card tip"><h2>Atenção ao degrau dos R$ 79</h2><p>Para produtos pesados, vender a R$ 79,90 pode render menos do que a R$ 78,99, porque o frete passa a ser por sua conta. A calculadora avisa quando isso acontece.</p></div>
+</aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div><img src="/img/lockup-white.png" alt="Protecpro" width="122" height="28">
+    <p>Proteção Profissional. Calculadoras gratuitas para quem vende materiais de construção e EPIs nos marketplaces.</p></div>
+  <div><h4>Calculadoras</h4><a href="/mercado-livre/">Mercado Livre</a><a href="/shopee/">Shopee</a></div>
+  <div><h4>Saiba mais</h4><a href="/#como-funciona">Como funciona</a><a href="/#o-que-considera">O que cada uma considera</a><a href="/#duvidas">Dúvidas</a></div>
+  <div class="legal">© 2026 Protecpro. Valores estimados com as regras públicas de cada marketplace; confira sempre no seu painel de vendedor. Não somos afiliados ao Mercado Livre nem à Shopee.</div>
+</div></footer>
+<script>try{localStorage.removeItem("mlc_lastTab")}catch(e){}</script>
+<script src="fees.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
