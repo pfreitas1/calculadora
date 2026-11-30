@@ -345,8 +345,22 @@
     };
   }
 
+
+  /** Junta as categorias cadastradas pelo usuário (customCats) às regras. */
+  function withCustom(rules, customCats) {
+    const r = cloneRules(rules);
+    const list = Array.isArray(customCats) ? customCats : [];
+    const ok = list.filter(c => c && typeof c.key === 'string' && typeof c.label === 'string' &&
+      typeof c.c === 'number' && isFinite(c.c) && c.c >= 0 && c.c <= 50 && typeof c.p === 'number' && isFinite(c.p) && c.p >= 0 && c.p <= 50)
+      .slice(0, 200)
+      .map(c => ({ key: c.key.slice(0, 40), label: 'Minhas categorias — ' + c.label.slice(0, 60), c: c.c, p: c.p, disc: c.disc !== false, match: [c.label.slice(0, 60)], fallback: false, custom: true }));
+    const keys = new Set(ok.map(c => c.key));
+    r.categories = ok.concat(r.categories.filter(c => !keys.has(c.key)));
+    return r;
+  }
+
   root.MLFees = {
     DEFAULT_RULES, TYPES, calculate, suggestPrice, matchBreadcrumb, findCategory, ratesFor, feePctFor, shippingFor,
-    weightIndex, weightLabel, parseBRL, fmtBRL, fmtPct, round2, cloneRules, validateRules, sanitizeRules, norm
+    weightIndex, weightLabel, parseBRL, fmtBRL, fmtPct, round2, cloneRules, validateRules, sanitizeRules, norm, withCustom
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

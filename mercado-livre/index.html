@@ -155,6 +155,24 @@
 <!-- ============ REGRAS ============ -->
 <section id="tab-rules" class="panel">
   <p class="lead">Tarifas de venda usadas nos cálculos. Se o Mercado Livre mudar, ajuste aqui.</p>
+  <div class="box addcat">
+    <strong>Cadastrar nova categoria</strong>
+    <label class="field">Nome da categoria
+      <input id="nc_name" type="text" maxlength="60" placeholder="Ex.: Fechaduras" autocomplete="off">
+    </label>
+    <div class="grid2">
+      <label class="field">Clássico %
+        <input id="nc_c" type="text" inputmode="decimal" placeholder="Ex.: 11,5">
+      </label>
+      <label class="field">Premium %
+        <input id="nc_p" type="text" inputmode="decimal" placeholder="Ex.: 16,5">
+      </label>
+    </div>
+    <label class="check"><input type="checkbox" id="nc_disc" checked> Tem desconto de R$150 a R$700</label>
+    <button id="nc_add" class="primary" type="button">Adicionar categoria</button>
+    <div id="nc_status" class="status"></div>
+    <small class="hint">Veja o percentual em Mercado Livre › Central de vendedores › Tarifas de venda. Use o mesmo nome da categoria do Mercado Livre (ex.: "Fechaduras") para o painel da extensão reconhecer o anúncio.</small>
+  </div>
   <table class="rules">
     <thead><tr><th>Categoria</th><th>Clássico %</th><th>Premium %</th></tr></thead>
     <tbody id="rulesBody"></tbody>

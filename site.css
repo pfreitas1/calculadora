@@ -17,7 +17,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body.site, body.site.page {
-  margin: 0; width: auto; min-height: 100vh; border: 0; border-radius: 0; overflow-x: clip;
+  margin: 0; width: auto; min-height: 100vh; border: 0; border-radius: 0; overflow: visible; overflow-x: clip;
   background: var(--sky-2); color: var(--ink);
   font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }

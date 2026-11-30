@@ -24,7 +24,10 @@
     }
   };
 
-  let rules = F.cloneRules(F.DEFAULT_RULES);
+  let baseRules = F.cloneRules(F.DEFAULT_RULES);
+  let customCats = [];
+  let rules = F.withCustom(baseRules, customCats);
+  const mergeRules = () => { rules = F.withCustom(baseRules, customCats); };
   let taxMode = 'pct';
   let adType = 'C';
 
@@ -342,35 +345,67 @@
 
   // ---------- regras ----------
   function renderRules() {
-    $('rulesBody').innerHTML = rules.categories.map((c, i) =>
-      `<tr><td>${esc(c.label)}</td>
-        <td><input type="text" inputmode="decimal" data-i="${i}" data-k="c" value="${fmtIn(c.c)}"></td>
-        <td><input type="text" inputmode="decimal" data-i="${i}" data-k="p" value="${fmtIn(c.p)}"></td></tr>`).join('');
-    $('r_defC').value = fmtIn(rules.defaultRate.c);
-    $('r_defP').value = fmtIn(rules.defaultRate.p);
-    $('r_discC').value = fmtIn(rules.discount.c);
-    $('r_discP').value = fmtIn(rules.discount.p);
+    $('rulesBody').innerHTML = rules.categories.map(c =>
+      `<tr class="${c.custom ? 'mine' : ''}"><td>${esc(c.custom ? c.label.replace(/^Minhas categorias — /, '') + ' (sua)' : c.label)}${c.custom ? ` <button class="del" type="button" data-del="${esc(c.key)}" title="Remover">×</button>` : ''}</td>
+        <td><input type="text" inputmode="decimal" data-key="${esc(c.key)}" data-k="c" value="${fmtIn(c.c)}"></td>
+        <td><input type="text" inputmode="decimal" data-key="${esc(c.key)}" data-k="p" value="${fmtIn(c.p)}"></td></tr>`).join('');
+    $('r_defC').value = fmtIn(baseRules.defaultRate.c);
+    $('r_defP').value = fmtIn(baseRules.defaultRate.p);
+    $('r_discC').value = fmtIn(baseRules.discount.c);
+    $('r_discP').value = fmtIn(baseRules.discount.p);
     renderCatOptions();
   }
+  const pctOk = (v) => !isNaN(v) && v >= 0 && v <= 50;
   $('saveRules').addEventListener('click', async () => {
-    const r = F.cloneRules(rules);
+    const r = F.cloneRules(baseRules);
+    const cc = customCats.map(c => ({ ...c }));
     let bad = false;
     document.querySelectorAll('#rulesBody input').forEach(inp => {
-      const v = F.parseBRL(inp.value); if (isNaN(v) || v < 0 || v > 50) bad = true;
-      r.categories[+inp.dataset.i][inp.dataset.k] = v;
+      const v = F.parseBRL(inp.value); if (!pctOk(v)) { bad = true; return; }
+      const k = inp.dataset.key;
+      const t = cc.find(c => c.key === k) || r.categories.find(c => c.key === k);
+      if (t) t[inp.dataset.k] = v;
     });
-    const g = (id) => { const v = F.parseBRL($(id).value); if (isNaN(v) || v < 0 || v > 50) bad = true; return v; };
+    const g = (id) => { const v = F.parseBRL($(id).value); if (!pctOk(v)) bad = true; return v; };
     r.defaultRate.c = g('r_defC'); r.defaultRate.p = g('r_defP');
     r.discount.c = g('r_discC'); r.discount.p = g('r_discP');
     if (bad) { setStatus($('rulesStatus'), 'Confira os valores: use apenas números entre 0 e 50.', 'err'); return; }
-    rules = r; await store.set({ rules, autoUpdate: false });
+    baseRules = r; customCats = cc; mergeRules();
+    await store.set({ rules: baseRules, customCats, autoUpdate: false });
     $('autoUpdate').checked = false;
     renderCatOptions();
     setStatus($('rulesStatus'), 'Regras salvas. A atualização automática foi desligada para não apagar suas alterações.', 'ok'); renderCalc();
   });
   $('resetRules').addEventListener('click', async () => {
-    rules = F.cloneRules(F.DEFAULT_RULES); await store.remove('rules'); await store.set({ autoUpdate: true }); $('autoUpdate').checked = true;
-    renderRules(); renderCalc(); setStatus($('rulesStatus'), 'Regras padrão restauradas.', 'ok');
+    baseRules = F.cloneRules(F.DEFAULT_RULES); mergeRules(); await store.remove('rules'); await store.set({ autoUpdate: true }); $('autoUpdate').checked = true;
+    renderRules(); renderCalc(); setStatus($('rulesStatus'), 'Taxas padrão restauradas. Suas categorias cadastradas foram mantidas.', 'ok');
+  });
+
+  // ---------- categorias cadastradas pelo usuário ----------
+  $('nc_add').addEventListener('click', async () => {
+    const name = $('nc_name').value.replace(/\s+/g, ' ').trim();
+    const c = F.parseBRL($('nc_c').value), p = F.parseBRL($('nc_p').value);
+    if (!name) { setStatus($('nc_status'), 'Digite o nome da categoria.', 'err'); return; }
+    if (!pctOk(c) || !pctOk(p)) { setStatus($('nc_status'), 'Informe os percentuais do Clássico e do Premium (entre 0 e 50).', 'err'); return; }
+    if (customCats.length >= 200) { setStatus($('nc_status'), 'Limite de 200 categorias cadastradas.', 'err'); return; }
+    const same = customCats.find(x => F.norm(x.label) === F.norm(name));
+    if (same) { same.c = c; same.p = p; same.disc = $('nc_disc').checked; }
+    else customCats.push({ key: 'u' + Date.now().toString(36), label: name, c, p, disc: $('nc_disc').checked });
+    await store.set({ customCats });
+    mergeRules(); renderRules();
+    const k = (same || customCats[customCats.length - 1]).key;
+    $('catKey').value = k;
+    $('nc_name').value = ''; $('nc_c').value = ''; $('nc_p').value = '';
+    setStatus($('nc_status'), same ? `Categoria "${name}" atualizada.` : `Categoria "${name}" cadastrada e já selecionada na calculadora.`, 'ok');
+    onCalcChange();
+  });
+  $('rulesBody').addEventListener('click', async (e) => {
+    const b = e.target.closest('button[data-del]'); if (!b) return;
+    const removed = customCats.find(x => x.key === b.dataset.del);
+    customCats = customCats.filter(x => x.key !== b.dataset.del);
+    await store.set({ customCats });
+    mergeRules(); renderRules(); renderCalc();
+    setStatus($('nc_status'), removed ? `Categoria "${removed.label}" removida.` : '', 'ok');
   });
 
   // ---------- atualização automática ----------
@@ -390,7 +425,7 @@
     setStatus($('rulesStatus'), 'Verificando…');
     const r = await chrome.runtime.sendMessage({ type: 'checkRulesNow' });
     const s = await store.get(['rules', 'rulesMeta']);
-    if (s.rules && s.rules.categories) rules = s.rules;
+    if (s.rules && s.rules.categories) { baseRules = s.rules; mergeRules(); }
     renderRules(); renderCalc(); renderUpd(s.rulesMeta);
     if (r && r.ok) setStatus($('rulesStatus'), r.changed ? 'Taxas atualizadas para a versão ' + r.version + '.' : 'As taxas já estão em dia.', 'ok');
     else setStatus($('rulesStatus'), 'Não consegui verificar agora: ' + ((r && r.error) || 'sem resposta'), 'err');
@@ -405,8 +440,10 @@
 
   // ---------- inicialização ----------
   (async function init() {
-    const s = await store.get(['calc', 'rules', 'lastTab', 'lastProduct', 'showPanel', 'showSearch', 'autoUpdate', 'rulesMeta', 'pendingProduct']);
-    if (s.rules && s.rules.categories) rules = s.rules;
+    const s = await store.get(['calc', 'rules', 'customCats', 'lastTab', 'lastProduct', 'showPanel', 'showSearch', 'autoUpdate', 'rulesMeta', 'pendingProduct']);
+    if (s.rules && s.rules.categories) baseRules = s.rules;
+    if (Array.isArray(s.customCats)) customCats = s.customCats;
+    mergeRules();
     $('autoUpdate').checked = s.autoUpdate !== false;
     renderUpd(s.rulesMeta);
     renderRules();

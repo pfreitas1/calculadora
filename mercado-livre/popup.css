@@ -104,3 +104,10 @@ button.link { background: none; border: 0; padding: 6px 0; color: var(--accent);
 .panel-link { margin-left: auto; color: var(--accent); font-weight: 600; font-size: 12px; text-decoration: none; white-space: nowrap; }
 body.embedded { width: auto; min-height: 0; }
 body.embedded .top, body.embedded #openPanel { display: none; }
+
+.addcat { display: grid; gap: 6px; margin: 4px 0 12px; }
+.addcat strong { font-size: 13px; }
+.addcat .field { margin-bottom: 4px; }
+.addcat button.primary { justify-self: start; }
+.rules tr.mine td:first-child { font-weight: 600; }
+.rules button.del { padding: 2px 8px; font-size: 12px; margin-left: 6px; color: var(--bad); background: none; border: 1px solid var(--line); }
